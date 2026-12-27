@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rahul Kumar, full stack developer</title>
+<meta name="claude:search" content="Portfolio page of Rahul Kumar, a full stack MERN developer who also works on AI and computer vision. It shows projects, skills, internships, education and contact links, with a tappable land map that switches to a segmented view.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--ink:#14213d;--mute:#526079;--card:#fff;--blue:#2447d8;--line:#d5ddeb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1729;--ink:#e8edf7;--mute:#a3b0c9;--card:#18233b;--blue:#8fa6ff;--line:#2b3957;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1729;--ink:#e8edf7;--mute:#a3b0c9;--card:#18233b;--blue:#8fa6ff;--line:#2b3957;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+main,header,footer{max-width:960px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;margin:0 0 12px}
+h1{font-size:clamp(3rem,11vw,6rem);font-weight:800}
+h2{font-size:2rem}
+a{color:var(--blue);font-weight:600}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+nav{display:flex;gap:20px;flex-wrap:wrap;padding:16px 0}
+.hero{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center;padding:32px 0}
+.btn{display:inline-block;border:2px solid var(--blue);border-radius:8px;padding:8px 16px;margin:0 8px 8px 0;text-decoration:none}
+.btn.main{background:var(--blue);color:var(--bg)}
+#map{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;width:100%;border:0;padding:0;border-radius:16px;overflow:hidden;cursor:pointer}
+#map i{transition:background .5s}
+.cap{color:var(--mute);font-size:.95rem}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+article.big{grid-column:1/-1;border-top:6px solid var(--blue)}
+article p{margin:0 0 10px}
+small{display:block;color:var(--mute);margin-bottom:10px}
+footer{padding-top:32px;padding-bottom:40px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line);justify-content:center;align-items:center;padding:10px 16px}
+body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+#bar{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--blue)}
+button.btn,.f{font:600 .95rem Figtree,system-ui,sans-serif;background:none;color:var(--blue);cursor:pointer}
+.f{border:1px solid var(--line);border-radius:99px;padding:6px 16px;margin:0 6px 16px 0}
+.f[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+h1{background:linear-gradient(100deg,var(--ink) 40%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+article{transition:transform .2s,border-color .2s}article:hover{transform:translateY(-4px);border-color:var(--blue)}
+[hidden]{display:none}summary{cursor:pointer;color:var(--blue);font-weight:600;margin-bottom:8px}
+section{scroll-margin-top:60px}
+input,textarea{display:block;box-sizing:border-box;width:100%;max-width:480px;margin-bottom:10px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#journey">Experience</a><a href="#contact">Contact</a><button class="f" id="theme" style="margin:0">Light / dark</button><span id="bar"></span></nav>
+<header>
+<div class="hero">
+<div>
+<h1>Rahul Kumar</h1>
+<p>Full stack developer from Ludhiana. I build web apps with MongoDB, Express, React and Node.js, and I also work on AI that understands images.</p>
+<a class="btn main" href="#work">See my projects</a><a class="btn" href="mailto:rahulchauhxn@gmail.com">Email me</a>
+</div>
+<div>
+<button id="map" aria-pressed="false" aria-label="Switch between land view and segmented view"></button>
+<p class="cap" id="cap">A drawing of land seen from above. Tap it to see how segmentation sorts it.</p>
+</div>
+</div>
+</header>
+<main>
+<section id="work">
+<h2>Projects</h2>
+<div><button class="f" data-f="all" aria-pressed="true">All</button><button class="f" data-f="web" aria-pressed="false">Web apps</button><button class="f" data-f="ai" aria-pressed="false">AI and data</button></div>
+<div class="grid">
+<article class="big" data-k="web"><h3>StoreForge</h3><small>MongoDB, Express.js, React, Node.js</small><p>An online marketplace where many vendors can sell to customers, with its own REST API.</p><details><summary>How it was built</summary><p>React screens talk to a Node.js and Express API, data is stored in MongoDB, and it is deployed on Render and Vercel.</p></details><a href="https://storeforge-frontend.onrender.com">Open StoreForge</a></article>
+<article data-k="web"><h3>LayaBhai</h3><small>MERN, in progress</small><p>A delivery platform for local shops.</p></article>
+<article data-k="web"><h3>Kanban task board</h3><small>React, JavaScript, HTML, CSS</small><p>Create tasks and track them on a board by status.</p><a href="https://kanban-react-chauhxn.vercel.app">Open Kanban board</a></article>
+<article data-k="ai"><h3>Land segmentation</h3><small>Python, TensorFlow, OpenCV</small><p>Splits land images into vegetation, water and built-up areas.</p></article>
+<article data-k="ai"><h3>Gesture volume control</h3><small>Python, OpenCV</small><p>Changes system volume from hand gestures seen by a webcam.</p></article>
+<article data-k="ai"><h3>House price prediction</h3><small>Python, Pandas, Scikit-learn</small><p>A basic regression model that estimates a price from property area.</p></article>
+</div>
+</section>
+<section id="skills">
+<h2>Skills</h2>
+<p><b>Web:</b> React, Node.js, Express.js, JavaScript<br><b>Languages:</b> Python, Java, JavaScript, SQL<br><b>Data and tools:</b> MongoDB, MySQL, Git, GitHub, VS Code<br><b>AI and ML:</b> Machine learning, deep learning, NLP, generative AI, prompt engineering, TensorFlow, Scikit-learn, OpenCV<br><b>Computer science:</b> Data structures and algorithms, OOP, DBMS, operating systems, networks</p>
+</section>
+<section id="journey">
+<h2>Experience and education</h2>
+<h3>Software development intern, NIELIT Rupnagar</h3><small>July 2024 to January 2025</small><p>Built MERN web apps and AI/ML projects, and introduced AI to Class VIII and IX students.</p>
+<h3>Systems engineer trainee, Infosys Mysuru</h3><small>November to December 2025, training program</small><p>Trained in software engineering basics and the development life cycle.</p>
+<h3>B.Tech in Computer Science and Engineering</h3><small>Guru Nanak Dev Engineering College, Ludhiana, 2021 to 2025, CGPA 8.05</small>
+</section>
+</main>
+<footer id="contact">
+<h2>Let’s talk</h2>
+<input id="who" aria-label="Your name" placeholder="Your name"><textarea id="msg" rows="4" aria-label="Your message" placeholder="Your message"></textarea>
+<p><a class="btn main" id="send" href="mailto:rahulchauhxn@gmail.com">Write in your email app</a><button class="btn" id="copy">Copy email</button></p>
+<p><a href="mailto:rahulchauhxn@gmail.com">rahulchauhxn@gmail.com</a><br><a href="https://in.linkedin.com/in/rahul-kumar-chauhan-42655a1b7">LinkedIn</a><br><a href="https://github.com/rahulchauhxngithub">GitHub</a></p>
+</footer>
+<script>
+const $=id=>document.getElementById(id),root=document.documentElement;
+$("theme").onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;root.dataset.theme=dark?"light":"dark"};
+const filters=document.querySelectorAll("[data-f]");
+filters.forEach(b=>b.onclick=()=>{filters.forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll("article").forEach(a=>a.hidden=b.dataset.f!=="all"&&a.dataset.k!==b.dataset.f)});
+addEventListener("scroll",()=>{const max=root.scrollHeight-innerHeight;$("bar").style.width=(max>0?scrollY/max*100:0)+"%"});
+$("send").onclick=e=>{e.currentTarget.href="mailto:rahulchauhxn@gmail.com?subject="+encodeURIComponent("Hello from "+($("who").value||"your portfolio"))+"&body="+encodeURIComponent($("msg").value)};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText("rahulchauhxn@gmail.com");$("copy").textContent="Email copied"}catch(e){$("copy").textContent="rahulchauhxn@gmail.com"}};
+const land="GGGWWGGGGGGWWGRRGFWWGGRBFFWWGRBBFFWRRRRRRRRRBBGGBBRWWGFFBBRWWFFF";
+const real={G:"#4f7a45",F:"#8a9a4e",W:"#3d6f8e",R:"#8d8a83",B:"#a58b7a"};
+const seg={G:"#2fbf4a",F:"#2fbf4a",W:"#1e7bff",R:"#ff5a4f",B:"#ff5a4f"};
+const map=document.getElementById("map"),cap=document.getElementById("cap");
+let on=false;
+[...land].forEach(c=>{const t=document.createElement("i");t.dataset.c=c;t.style.background=real[c];map.append(t)});
+map.onclick=()=>{on=!on;map.setAttribute("aria-pressed",on);[...map.children].forEach(t=>t.style.background=(on?seg:real)[t.dataset.c]);cap.textContent=on?"Green is vegetation, blue is water, red is built-up area. Tap to go back.":"A drawing of land seen from above. Tap it to see how segmentation sorts it."};
+</script>
+</body>
+</html>
